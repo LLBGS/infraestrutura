@@ -1,0 +1,76 @@
+services:
+  # PostgreSQL - Banco de dados do Unleash
+  unleash-db:
+    image: postgres:15-alpine
+    container_name: unleash-db
+    hostname: unleash-db
+    restart: always
+    networks:
+      infraestrutura_kafka_network:
+        ipv4_address: 172.25.0.40
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: unleash
+      POSTGRES_PASSWORD: unleash_password
+      POSTGRES_DB: unleash
+      TZ: UTC
+    volumes:
+      - unleash_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unleash"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Unleash Server - Feature Toggle & Canary Platform
+  unleash:
+    image: unleashorg/unleash-server:latest
+    container_name: unleash
+    hostname: unleash
+    restart: always
+    depends_on:
+      unleash-db:
+        condition: service_healthy
+    networks:
+      infraestrutura_kafka_network:
+        ipv4_address: 172.25.0.41
+    ports:
+      - "3001:4242"
+    environment:
+      # Database (official vars)
+      DATABASE_HOST: unleash-db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: unleash
+      DATABASE_USERNAME: unleash
+      DATABASE_PASSWORD: unleash_password
+      DATABASE_SSL: "false"
+
+      # Unleash Server
+      LOG_LEVEL: info
+      INIT_BACKEND_API_TOKENS: "*:development.unleash-insecure-backend-api-token"
+      INIT_FRONTEND_API_TOKENS: "default:development.unleash-insecure-frontend-api-token"
+
+      # Security & CORS
+      UNLEASH_URL: http://localhost:3001
+      UNMATCHED_CONTEXT_STRATEGY_BY_DEFAULT: true
+
+      # Admin UI
+      ADMIN_AUTHENTICATION: open # Para desenvolvimento - usar 'custom' em produção
+      AUTH_ENABLE_API_TOKEN: "false"
+      UNLEASH_DEFAULT_ADMIN_USERNAME: admin
+      UNLEASH_DEFAULT_ADMIN_PASSWORD: unleash4all
+
+      # Metrics
+      START_INTERVAL: 15000
+    labels:
+      com.example.description: "Unleash Feature Toggle & Canary Server"
+
+volumes:
+  unleash_db_data:
+    driver: local
+
+networks:
+  infraestrutura_kafka_network:
+    external: true
+    name: infraestrutura_kafka_network

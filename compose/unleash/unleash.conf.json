@@ -1,0 +1,16 @@
+{
+  "enableLegacyRoutes": false,
+  "disableDbVersion": false,
+  "enableOAS": true,
+  "experimental": {
+    "unleashUrl": "http://localhost:3001",
+    "frontendApiOrigins": [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "http://localhost:8080"
+    ]
+  },
+  "metricsInterval": 15000,
+  "metricsEventBatch": 100,
+  "version": "5.x.x"
+}
