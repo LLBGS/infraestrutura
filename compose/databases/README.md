@@ -6,10 +6,10 @@ Conjunto de bancos de dados para desenvolvimento com armazenamento relacional, c
 
 | Banco | IP | Porta | User | Password | Database |
 |-------|-----|-------|------|----------|----------|
-| **MySQL 8** | 172.25.0.20 | 3306 | `user` | `password123` | `myapp` |
+| **MySQL 8** | 172.25.0.20 | 3306 | `user` | `local-dev-mysql-user-pass-change-me` | `myapp` |
 | **Redis** | 172.25.0.21 | 6379 | - | - | - |
-| **MongoDB** | 172.25.0.22 | 27017 | `root` | `root123` | - |
-| **Mongo Express** | 172.25.0.23 | 8084 | `admin` | `admin123` | - |
+| **MongoDB** | 172.25.0.22 | 27017 | `root` | `local-dev-mongo-root-pass-change-me` | - |
+| **Mongo Express** | 172.25.0.23 | 8084 | `admin` | `local-dev-mongo-express-pass-change-me` | - |
 
 ## 🚀 Início Rápido
 
@@ -32,7 +32,7 @@ docker-compose ps
 
 #### Via CLI
 ```bash
-docker-compose exec mysql mysql -u user -ppassword123 myapp
+docker-compose exec mysql mysql -u user -plocal-dev-mysql-user-pass-change-me myapp
 ```
 
 #### Com cliente externo (MySQL Workbench, DBeaver, etc)
@@ -40,7 +40,7 @@ docker-compose exec mysql mysql -u user -ppassword123 myapp
 Host: localhost
 Port: 3306
 User: user
-Password: password123
+Password: local-dev-mysql-user-pass-change-me
 Database: myapp
 ```
 
@@ -85,19 +85,19 @@ redis-ui:
 
 #### Via MongoDB CLI
 ```bash
-docker-compose exec mongodb mongo -u root -p root123 --authenticationDatabase admin
+docker-compose exec mongodb mongo -u root -p local-dev-mongo-root-pass-change-me --authenticationDatabase admin
 ```
 
 #### Mongo Express UI
 ```
 http://localhost:8084
 User: admin
-Password: admin123
+Password: local-dev-mongo-express-pass-change-me
 ```
 
 #### Criar coleção
 ```bash
-docker-compose exec mongodb mongo -u root -p root123 --authenticationDatabase admin \
+docker-compose exec mongodb mongo -u root -p local-dev-mongo-root-pass-change-me --authenticationDatabase admin \
   --eval 'db.users.insertOne({name: "John", age: 30})'
 ```
 
@@ -118,20 +118,20 @@ docker-compose exec nodejs-app sh
 ### MySQL
 ```bash
 # Backup
-docker-compose exec mysql mysqldump -u user -ppassword123 myapp > backup.sql
+docker-compose exec mysql mysqldump -u user -plocal-dev-mysql-user-pass-change-me myapp > backup.sql
 
 # Restaurar
-docker-compose exec -T mysql mysql -u user -ppassword123 myapp < backup.sql
+docker-compose exec -T mysql mysql -u user -plocal-dev-mysql-user-pass-change-me myapp < backup.sql
 ```
 
 ### MongoDB
 ```bash
 # Backup
-docker-compose exec mongodb mongodump -u root -p root123 \
+docker-compose exec mongodb mongodump -u root -p local-dev-mongo-root-pass-change-me \
   --authenticationDatabase admin -o /tmp/backup
 
 # Restaurar
-docker-compose exec mongodb mongorestore -u root -p root123 \
+docker-compose exec mongodb mongorestore -u root -p local-dev-mongo-root-pass-change-me \
   --authenticationDatabase admin /tmp/backup
 ```
 
@@ -143,16 +143,16 @@ Edite `docker-compose.yml`:
 
 #### MySQL
 ```yaml
-MYSQL_ROOT_PASSWORD: "root"
+MYSQL_ROOT_PASSWORD: "local-dev-mysql-root-pass-change-me"
 MYSQL_USER: "user"
-MYSQL_PASSWORD: "password123"
+MYSQL_PASSWORD: "local-dev-mysql-user-pass-change-me"
 MYSQL_DATABASE: "myapp"
 ```
 
 #### MongoDB
 ```yaml
 MONGO_INITDB_ROOT_USERNAME: "root"
-MONGO_INITDB_ROOT_PASSWORD: "root123"
+MONGO_INITDB_ROOT_PASSWORD: "local-dev-mongo-root-pass-change-me"
 ```
 
 ## 📝 Notas de Produção

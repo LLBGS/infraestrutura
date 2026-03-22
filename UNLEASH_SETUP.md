@@ -49,7 +49,7 @@ Uma infraestrutura completa e conteinizada com **Unleash** para feature toggles 
 ### 2. **PostgreSQL 15** (172.25.0.40:5432)
 - Banco de dados do Unleash
 - Usuário: `unleash`
-- Senha: `unleash_password`
+- Senha: `local-dev-unleash-db-pass-change-me`
 - Persistência com volume `unleash_db_data`
 
 ---
@@ -155,7 +155,7 @@ export function App() {
 ### API REST
 
 ```bash
-curl -H "Authorization: default:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: default:dev.frontend-token-change-me" \
   http://localhost:3001/api/client/features
 ```
 
@@ -236,7 +236,7 @@ Ativar apenas para:
 ## 🔐 Segurança
 
 ### Desenvolvimento (Atual)
-- ✅ Token: `*:development.unleash-insecure-frontend-api`
+- ✅ Token: `*:dev.frontend-token-change-me`
 - ✅ Auth: Open (sem autenticação)
 - ✅ CORS: Sem restrições
 
@@ -274,7 +274,7 @@ docker-compose logs unleash
 ```
 
 ### "Token rejected"
-Verificar token correto: `*:development.unleash-insecure-frontend-api`
+Verificar token correto: `*:dev.frontend-token-change-me`
 
 ### Canary não funciona
 - Verificar `userId` é consistente

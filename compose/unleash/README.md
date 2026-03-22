@@ -11,14 +11,14 @@ Infraestrutura completa com Unleash para gerenciamento de feature toggles e cana
 - **Acesso**: http://localhost:3001
 - **API Admin**: http://localhost:3001/api/admin
 - **API Client**: http://localhost:3001/api/client
-- **Token Admin**: `*:development.unleash-insecure-frontend-api`
+- **Token Admin**: `*:dev.backend-token-change-me`
 
 #### PostgreSQL - 172.25.0.40:5432
 - **Host**: unleash-db
 - **Port**: 5432
 - **Database**: unleash
 - **User**: unleash
-- **Password**: unleash_password
+- **Password**: local-dev-unleash-db-pass-change-me
 
 ## 🚀 Iniciando
 
@@ -87,7 +87,7 @@ import { createClient } from '@unleash/proxy-client';
 
 const client = createClient({
   url: 'http://localhost:3001/proxy',
-  clientKey: 'default:development.unleash-insecure-frontend-api',
+  clientKey: 'default:dev.frontend-token-change-me',
   appName: 'call-center-web',
 });
 
@@ -113,13 +113,13 @@ const isEnabled = client.isEnabled('sistema-agendamento', {
 
 ```bash
 # Listar todos os features
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/client/features
 
 # Avaliar feature com contexto
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/client/evaluate \
   -d '{
     "features": ["nova-ui", "sistema-agendamento"],
@@ -138,7 +138,7 @@ curl -X POST \
 // Frontend (sem token secreto exposto)
 fetch('http://localhost:3001/proxy/client/features', {
   headers: {
-    'Authorization': 'default:development.unleash-insecure-frontend-api',
+    'Authorization': 'default:dev.frontend-token-change-me',
   },
 })
   .then(r => r.json())
@@ -269,7 +269,7 @@ const unleash = initialize({
   appName: 'call-center-api',
   customHttpOptions: {
     headers: {
-      'Authorization': '*:development.unleash-insecure-frontend-api',
+      'Authorization': '*:dev.frontend-token-change-me',
     },
   },
 });

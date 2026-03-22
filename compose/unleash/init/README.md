@@ -44,11 +44,11 @@ Arquivo com variáveis de configuração centralizadas:
 ```bash
 # Conexão Unleash
 UNLEASH_URL="http://localhost:3001"
-UNLEASH_ADMIN_TOKEN="*:development.unleash-insecure-frontend-api"
+UNLEASH_ADMIN_TOKEN="*:dev.backend-token-change-me"
 
 # Base de Dados
 POSTGRES_USER="unleash"
-POSTGRES_PASSWORD="unleash_password"
+POSTGRES_PASSWORD="local-dev-unleash-db-pass-change-me"
 POSTGRES_DB="unleash"
 
 # Rede
@@ -64,13 +64,13 @@ Se você quiser criar features individuais:
 
 ```bash
 # Listar features existentes
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/projects/call-center/features
 
 # Criar novo feature
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/projects/call-center/features \
   -d '{
     "name": "meu-feature",
@@ -81,7 +81,7 @@ curl -X POST \
 # Adicionar estratégia canary
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/projects/call-center/features/meu-feature/strategies \
   -d '{
     "name": "flexibleRollout",
@@ -147,7 +147,7 @@ curl http://localhost:3001/health
 curl http://localhost:3001/api/admin/features | jq
 
 # Features do projeto
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/projects/call-center/features | jq
 ```
 
@@ -158,7 +158,7 @@ curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
 - Ver logs: `docker-compose logs unleash`
 
 ### "Token rejected"
-- Token padrão é: `*:development.unleash-insecure-frontend-api`
+- Token padrão é: `*:dev.frontend-token-change-me`
 - Verificar header Authorization
 
 ### Database não conecta

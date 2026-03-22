@@ -46,7 +46,7 @@ import { createClient } from '@unleash/proxy-client';
 
 const client = createClient({
   url: 'http://localhost:3001',
-  clientKey: 'default:development.unleash-insecure-frontend-api',
+  clientKey: 'default:dev.frontend-token-change-me',
   appName: 'call-center-web',
 });
 
@@ -79,13 +79,13 @@ export function Dashboard() {
 
 ```bash
 # Listar features
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/client/features | jq
 
 # Avaliar feature com contexto
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/client/evaluate \
   -d '{
     "features": ["nova-ui"],
@@ -148,7 +148,7 @@ curl -X POST \
 
 - **Admin**: http://localhost:3001
 - **API Docs**: http://localhost:3001/api
-- **Database**: localhost:5432 (unleash/unleash_password)
+- **Database**: localhost:5432 (unleash/local-dev-unleash-db-pass-change-me)
 - **Docs Oficial**: https://docs.getunleash.io
 
 ## ⏹️ Parar
@@ -169,7 +169,7 @@ docker-compose logs unleash
 ```
 
 ### "Token rejected"
-- Token padrão: `*:development.unleash-insecure-frontend-api`
+- Token padrão: `*:dev.frontend-token-change-me`
 - Copiar exatamente como está!
 
 ### Limpar tudo
