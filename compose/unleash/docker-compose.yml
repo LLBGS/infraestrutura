@@ -12,7 +12,7 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: unleash
-      POSTGRES_PASSWORD: unleash_password
+      POSTGRES_PASSWORD: "${UNLEASH_DB_PASSWORD:-local-dev-unleash-db-pass-change-me}"
       POSTGRES_DB: unleash
       TZ: UTC
     volumes:
@@ -43,13 +43,13 @@ services:
       DATABASE_PORT: 5432
       DATABASE_NAME: unleash
       DATABASE_USERNAME: unleash
-      DATABASE_PASSWORD: unleash_password
+      DATABASE_PASSWORD: "${UNLEASH_DB_PASSWORD:-local-dev-unleash-db-pass-change-me}"
       DATABASE_SSL: "false"
 
       # Unleash Server
       LOG_LEVEL: info
-      INIT_BACKEND_API_TOKENS: "*:development.unleash-insecure-backend-api-token"
-      INIT_FRONTEND_API_TOKENS: "default:development.unleash-insecure-frontend-api-token"
+      INIT_BACKEND_API_TOKENS: "${UNLEASH_INIT_BACKEND_API_TOKENS:-*:dev.backend-token-change-me}"
+      INIT_FRONTEND_API_TOKENS: "${UNLEASH_INIT_FRONTEND_API_TOKENS:-default:dev.frontend-token-change-me}"
 
       # Security & CORS
       UNLEASH_URL: http://localhost:3001
@@ -59,7 +59,7 @@ services:
       ADMIN_AUTHENTICATION: open # Para desenvolvimento - usar 'custom' em produção
       AUTH_ENABLE_API_TOKEN: "false"
       UNLEASH_DEFAULT_ADMIN_USERNAME: admin
-      UNLEASH_DEFAULT_ADMIN_PASSWORD: unleash4all
+      UNLEASH_DEFAULT_ADMIN_PASSWORD: "${UNLEASH_DEFAULT_ADMIN_PASSWORD:-local-dev-unleash-admin-pass-change-me}"
 
       # Metrics
       START_INTERVAL: 15000
