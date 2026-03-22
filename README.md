@@ -21,18 +21,18 @@ Ambiente completo com:
 ### Databases (suit-databases.yml)
 - **MySQL 8** - 172.25.0.20:3306
   - User: `user`
-  - Password: `password123`
+  - Password: `local-dev-mysql-user-pass-change-me`
   - Database: `myapp`
   
 - **Redis** - 172.25.0.21:6379
 
 - **MongoDB** - 172.25.0.22:27017
   - User: `root`
-  - Password: `root123`
+  - Password: `local-dev-mongo-root-pass-change-me`
   
 - **Mongo Express** (UI) - 172.25.0.23:8084
   - User: `admin`
-  - Password: `admin123`
+  - Password: `local-dev-mongo-express-pass-change-me`
 
 - **Node.js App** - 172.25.0.30:3000
 
@@ -254,7 +254,7 @@ const connection = await mysql.createConnection({
   host: 'localhost', // ou 172.25.0.20
   port: 3306,
   user: 'user',
-  password: 'password123',
+  password: 'local-dev-mysql-user-pass-change-me',
   database: 'myapp'
 });
 ```
@@ -273,7 +273,7 @@ const client = redis.createClient({
 ### MongoDB
 ```javascript
 const { MongoClient } = require('mongodb');
-const client = new MongoClient('mongodb://root:root123@localhost:27017/?authSource=admin');
+const client = new MongoClient('mongodb://root:local-dev-mongo-root-pass-change-me@localhost:27017/?authSource=admin');
 ```
 
 ### Kafka
