@@ -5,17 +5,17 @@
 # =============================================================================
 
 # Unleash Server
-export UNLEASH_URL="http://localhost:3001"
-export UNLEASH_ADMIN_TOKEN="*:development.unleash-insecure-backend-api-token"
-export UNLEASH_ADMIN_USERNAME="admin"
-export UNLEASH_ADMIN_PASSWORD="unleash4all"
+export UNLEASH_URL="${UNLEASH_URL:-http://localhost:3001}"
+export UNLEASH_ADMIN_TOKEN="${UNLEASH_ADMIN_TOKEN:-*:dev.backend-token-change-me}"
+export UNLEASH_ADMIN_USERNAME="${UNLEASH_ADMIN_USERNAME:-admin}"
+export UNLEASH_ADMIN_PASSWORD="${UNLEASH_ADMIN_PASSWORD:-local-dev-unleash-admin-pass-change-me}"
 
 # Database
-export POSTGRES_USER="unleash"
-export POSTGRES_PASSWORD="unleash_password"
-export POSTGRES_DB="unleash"
-export POSTGRES_HOST="unleash-db"
-export POSTGRES_PORT="5432"
+export POSTGRES_USER="${POSTGRES_USER:-unleash}"
+export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:-local-dev-unleash-db-pass-change-me}"
+export POSTGRES_DB="${POSTGRES_DB:-unleash}"
+export POSTGRES_HOST="${POSTGRES_HOST:-unleash-db}"
+export POSTGRES_PORT="${POSTGRES_PORT:-5432}"
 
 # Projeto Padrão
 export UNLEASH_PROJECT="default"
