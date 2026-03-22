@@ -14,3 +14,7 @@ localstack-data/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local IDE and scan artifacts
+.vscode/
+gitleaks-report.json
