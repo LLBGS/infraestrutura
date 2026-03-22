@@ -1,0 +1,13 @@
+# LocalStack data
+localstack-data/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db

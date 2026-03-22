@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  localstack:
+    image: localstack/localstack:4.14.0
+    container_name: localstack
+    ports:
+      - "4566:4566" # LocalStack Gateway
+      - "4510-4559:4510-4559" # External services port range
+      - "53:53" # DNS
+      - "53:53/udp" # DNS
+    environment:
+      - SERVICES=s3,cloudfront,route53
+      - DEBUG=1
+      - DNS_ADDRESS=0.0.0.0
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - HOSTNAME=localstack
+      - HOSTNAME_EXTERNAL=localstack
+      - DEFAULT_REGION=us-east-1
+      - AWS_DEFAULT_REGION=us-east-1
+      - EDGE_BIND_HOST=0.0.0.0
+      - EDGE_PORT=4566
+      - PERSISTENCE=1
+      - LAMBDA_EXECUTOR=docker
+      # - DATA_DIR=/tmp/localstack/data
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./localstack-data:/var/lib/localstack"
+      - "./init:/etc/localstack/init/ready.d"
+    networks:
+      - microfrontend-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  microfrontend-network:
+    driver: bridge
