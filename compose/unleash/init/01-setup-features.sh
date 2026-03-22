@@ -120,6 +120,36 @@ curl -X POST \
   2>/dev/null || echo "   ℹ️  Feature pode já existir"
 
 # ============================================================================
+# Feature Toggle #4: Allow List Frontend
+# ============================================================================
+echo "🎛️  Configurando Feature Toggle: componente-allow-list"
+curl -X POST \
+  "${UNLEASH_URL}/api/admin/projects/${UNLEASH_PROJECT}/features" \
+  -H "Content-Type: application/json" \
+  -b "${COOKIE_JAR}" \
+  -d '{
+    "name": "componente-allow-list",
+    "type": "release",
+    "description": "Controla renderização de componente frontend por allow list de usuários",
+    "impressionData": true
+  }' \
+  2>/dev/null || echo "   ℹ️  Feature pode já existir"
+
+echo "🎯 Configurando allow list de usuários para componente-allow-list..."
+curl -X POST \
+  "${UNLEASH_URL}/api/admin/projects/${UNLEASH_PROJECT}/features/componente-allow-list/environments/${UNLEASH_ENVIRONMENT}/strategies" \
+  -H "Content-Type: application/json" \
+  -b "${COOKIE_JAR}" \
+  -d '{
+    "name": "userWithId",
+    "parameters": {
+      "userIds": "agente-001,supervisor-002,admin-003"
+    },
+    "constraints": []
+  }' \
+  2>/dev/null || echo "   ℹ️  Estratégia pode já existir"
+
+# ============================================================================
 # Context Fields - Configurar campos de contexto personalizados
 # ============================================================================
 echo "📋 Configurando Context Fields..."
@@ -162,6 +192,7 @@ echo "   3. Veja os feature toggles criados:"
 echo "      - nova-ui (10% canary)"
 echo "      - sistema-agendamento (50% canary)"
 echo "      - modo-manutencao (kill-switch)"
+echo "      - componente-allow-list (userWithId: agente-001, supervisor-002, admin-003)"
 echo ""
 echo "🔗 Para o Frontend consumir:"
 echo "   - SDK JavaScript: npm install @unleash/proxy-client"

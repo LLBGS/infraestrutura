@@ -57,7 +57,7 @@ services:
 
       # Admin UI
       ADMIN_AUTHENTICATION: open # Para desenvolvimento - usar 'custom' em produção
-      AUTH_ENABLE_API_TOKEN: "false"
+      AUTH_ENABLE_API_TOKEN: "true"
       UNLEASH_DEFAULT_ADMIN_USERNAME: admin
       UNLEASH_DEFAULT_ADMIN_PASSWORD: "${UNLEASH_DEFAULT_ADMIN_PASSWORD:-local-dev-unleash-admin-pass-change-me}"
 
