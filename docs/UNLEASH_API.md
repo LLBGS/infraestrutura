@@ -20,7 +20,7 @@ http://localhost:3001/api/client
 
 ### Headers Necessários
 ```bash
-Authorization: default:development.unleash-insecure-frontend-api
+Authorization: default:dev.frontend-token-change-me
 Content-Type: application/json
 ```
 
@@ -33,7 +33,7 @@ Lista todos os features em formato otimizado para cliente.
 ### Request
 
 ```bash
-curl -H "Authorization: default:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: default:dev.frontend-token-change-me" \
   http://localhost:3001/api/client/features
 ```
 
@@ -91,7 +91,7 @@ Avalia um conjunto de features com contexto específico.
 
 ```bash
 curl -X POST \
-  -H "Authorization: default:development.unleash-insecure-frontend-api" \
+  -H "Authorization: default:dev.frontend-token-change-me" \
   -H "Content-Type: application/json" \
   http://localhost:3001/api/client/evaluate \
   -d '{
@@ -148,7 +148,7 @@ http://localhost:3001/api/admin
 
 ### Headers Necessários
 ```bash
-Authorization: *:development.unleash-insecure-frontend-api
+Authorization: *:dev.frontend-token-change-me
 Content-Type: application/json
 ```
 
@@ -159,7 +159,7 @@ Content-Type: application/json
 Lista todos os features com detalhes completos.
 
 ```bash
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/features | jq
 ```
 
@@ -173,7 +173,7 @@ Criar novo feature toggle.
 
 ```bash
 curl -X POST \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   -H "Content-Type: application/json" \
   http://localhost:3001/api/admin/features \
   -d '{
@@ -198,7 +198,7 @@ curl -X POST \
 Lista todos os projetos (namespaces).
 
 ```bash
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/projects | jq
 ```
 
@@ -212,7 +212,7 @@ Criar novo projeto.
 
 ```bash
 curl -X POST \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   -H "Content-Type: application/json" \
   http://localhost:3001/api/admin/projects \
   -d '{
@@ -232,7 +232,7 @@ Adicionar estratégia a um feature.
 
 ```bash
 curl -X POST \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   -H "Content-Type: application/json" \
   http://localhost:3001/api/admin/projects/call-center/features/nova-ui/strategies \
   -d '{
@@ -261,7 +261,7 @@ Atualizar feature.
 
 ```bash
 curl -X PUT \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   -H "Content-Type: application/json" \
   http://localhost:3001/api/admin/features/meu-feature \
   -d '{
@@ -278,7 +278,7 @@ Ativar feature (100% rollout).
 
 ```bash
 curl -X POST \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/features/meu-feature/on
 ```
 
@@ -290,7 +290,7 @@ Desativar feature.
 
 ```bash
 curl -X POST \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/features/meu-feature/off
 ```
 
@@ -304,7 +304,7 @@ Criar variante (para A/B testing).
 
 ```bash
 curl -X POST \
-  -H "Authorization: *:development.unleash-insecure-frontend-api" \
+  -H "Authorization: *:dev.frontend-token-change-me" \
   -H "Content-Type: application/json" \
   http://localhost:3001/api/admin/features/checkout/variants \
   -d '{
@@ -326,7 +326,7 @@ curl -X POST \
 Ver métricas de uso.
 
 ```bash
-curl -H "Authorization: *:development.unleash-insecure-frontend-api" \
+curl -H "Authorization: *:dev.frontend-token-change-me" \
   http://localhost:3001/api/admin/metrics | jq
 ```
 
@@ -445,7 +445,7 @@ Response:
 ```bash
 #!/bin/bash
 
-TOKEN="*:development.unleash-insecure-frontend-api"
+TOKEN="*:dev.frontend-token-change-me"
 BASE_URL="http://localhost:3001/api/admin"
 
 # Desativar todos os features
@@ -469,7 +469,7 @@ echo "✅ Todos os features desativados"
 ```bash
 #!/bin/bash
 
-TOKEN="*:development.unleash-insecure-frontend-api"
+TOKEN="*:dev.frontend-token-change-me"
 BASE_URL="http://localhost:3001/api/admin"
 FEATURE="meu-feature"
 

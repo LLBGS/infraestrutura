@@ -23,7 +23,7 @@ import { createClient } from '@unleash/proxy-client';
 const client = createClient({
   url: process.env.REACT_APP_UNLEASH_URL || 'http://localhost:3001',
   clientKey: process.env.REACT_APP_UNLEASH_CLIENT_KEY || 
-    'default:development.unleash-insecure-frontend-api',
+    'default:dev.frontend-token-change-me',
   appName: process.env.REACT_APP_UNLEASH_APP || 'call-center-web',
   pollingInterval: 15000,
 });
@@ -195,7 +195,7 @@ const unleash = initialize({
   appName: process.env.APP_NAME || 'call-center-api',
   customHttpOptions: {
     headers: {
-      'Authorization': '*:development.unleash-insecure-frontend-api',
+      'Authorization': '*:dev.frontend-token-change-me',
     },
   },
   pollingInterval: 15000,
@@ -491,7 +491,7 @@ export class UnleashService {
   constructor() {
     this.client = createClient({
       url: 'http://localhost:3001',
-      clientKey: 'default:development.unleash-insecure-frontend-api',
+      clientKey: 'default:dev.frontend-token-change-me',
       appName: 'call-center-angular',
       pollingInterval: 15000,
     })
@@ -610,7 +610,7 @@ import { createClient } from '@unleash/proxy-client'
 
 export const unleashClient = createClient({
   url: 'http://localhost:3001',
-  clientKey: 'default:development.unleash-insecure-frontend-api',
+  clientKey: 'default:dev.frontend-token-change-me',
   appName: 'call-center-svelte',
 })
 

@@ -53,7 +53,7 @@ Criar arquivo `.env.local`:
 
 ```bash
 REACT_APP_UNLEASH_URL=http://localhost:3001
-REACT_APP_UNLEASH_CLIENT_KEY=default:development.unleash-insecure-frontend-api
+REACT_APP_UNLEASH_CLIENT_KEY=default:dev.frontend-token-change-me
 REACT_APP_UNLEASH_APP_NAME=call-center-web
 ```
 
@@ -312,7 +312,7 @@ import { createClient } from '@unleash/proxy-client';
 
 const unleash = createClient({
   url: 'http://localhost:3001',
-  clientKey: 'default:development.unleash-insecure-frontend-api',
+  clientKey: 'default:dev.frontend-token-change-me',
   appName: 'call-center-web',
 });
 
@@ -554,7 +554,7 @@ const features = await fetch('http://localhost:3001/api/client/features')
 console.log('Features disponíveis:', features);
 
 // 3. Verificar token
-// Token esperado: "*:development.unleash-insecure-frontend-api"
+// Token esperado: "*:dev.frontend-token-change-me"
 ```
 
 ### "Cannot read property 'isEnabled' of undefined"
